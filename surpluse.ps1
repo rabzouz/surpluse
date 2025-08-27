@@ -13,7 +13,7 @@ Write-Host "AVERTISSEMENT : Utilisez cet outil uniquement à des fins éducative
 
 # Initialisation logging
 $logFile = "surpluse.log"
-"--- Début du test : $(Get-Date) - Méthode: $method, Cible: $target:$port, Durée: $duration s, Threads: $threads ---" | Out-File -FilePath $logFile -Append
+"--- Début du test : $(Get-Date) - Méthode: $method, Cible: ${target}:${port}, Durée: $duration s, Threads: $threads ---" | Out-File -FilePath $logFile -Append
 
 # Fonction pour progression multi-thread (compatible avec -Parallel)
 function Show-Progress {
@@ -83,7 +83,7 @@ function Send-UdpFlood {
 }
 
 # Lancement du test
-Write-Host "Lancement de surpluse sur $target:$port avec méthode $method pour $duration secondes."
+Write-Host "Lancement de surpluse sur ${target}:${port} avec méthode $method pour $duration secondes."
 $startTime = Get-Date
 
 try {
